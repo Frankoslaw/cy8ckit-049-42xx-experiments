@@ -12,7 +12,7 @@ Read the [bootloader note](../README.md#flash-and-debug) before flashing.
 | Flash | 32 KiB at `0x00000000` |
 | SRAM | 4 KiB at `0x20000000` |
 | Blue LED | P1[6], active high |
-| UART TX | P4[1], 9600 baud, 8N1 |
+| UART RX / TX | P4[0] / P4[1], 115200 baud, 8N1 |
 | Port 1 data register | `0x40040100` |
 | Port 1 configuration register | `0x40040108` |
 | P1[6] drive mode | Bits 20:18; `6` selects strong drive |
@@ -44,17 +44,18 @@ factory UART bootloader.
 
 ## 4. Blink, UART, and build
 
-`src/main.c` configures P1[6] as a strong output, toggles it, and writes a
-line over UART each loop. `src/uart.c` sends 8N1 frames from P4[1] using
-SysTick at 9600 baud and the 24 MHz reset clock. The LED delay varies with
-the clock and compiler output.
+`src/uart.c` configures SCB0 with a 16x oversampled clock from the 24 MHz
+reset clock. It polls the RX and TX FIFOs for 115200 baud, 8N1 communication.
+`src/main.c` echoes input and checks its last five bytes for `hello` or
+`blink`. `hello` sends the demo line once; `blink` toggles the LED's blinking
+mode. SysTick provides the LED interval without blocking UART input.
 
 `Makefile` builds a Cortex-M0 ELF and converts it to HEX and BIN:
 
 ```sh
 make
-arm-none-eabi-size build/blink.elf
-arm-none-eabi-objdump -s -j .vectors build/blink.elf
+arm-none-eabi-size build/minimal.elf
+arm-none-eabi-objdump -s -j .vectors build/minimal.elf
 ```
 
 The first vector word should be `0x20001000`, the top of SRAM. The second

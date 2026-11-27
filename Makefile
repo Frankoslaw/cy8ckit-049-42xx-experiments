@@ -4,7 +4,7 @@ OBJCOPY := $(TOOLCHAIN)objcopy
 SIZE := $(TOOLCHAIN)size
 
 BUILD := build
-TARGET := $(BUILD)/blink
+TARGET := $(BUILD)/minimal
 OBJECTS := $(BUILD)/startup.o $(BUILD)/main.o $(BUILD)/uart.o
 
 CFLAGS := -mcpu=cortex-m0 -mthumb -std=c11 -Os -g3 -Wall -Wextra \

@@ -1,8 +1,8 @@
 # Picoprobe Guide
 
 Connect a Raspberry Pi Pico running Debug Probe firmware to the
-CY8CKIT-049-42xx over SWD. The demo blinks the LED and sends a UART line
-through the probe's USB serial port. Keep the target at 3.3 V.
+CY8CKIT-049-42xx over SWD. The demo echoes UART input and accepts two
+commands through the probe's USB serial port. Keep the target at 3.3 V.
 
 ## SWD wiring
 
@@ -14,6 +14,7 @@ through the probe's USB serial port. Keep the target at 3.3 V.
 | GND | GND |
 | VDD (3.3 V) | 3V3 |
 | P4[1] (UART TX) | GP5 (UART RX) |
+| P4[0] (UART RX) | GP4 (UART TX) |
 
 Check the target's pin labels before wiring. Do not connect its VDD to the
 Pico's VSYS: a 5 V target would drive SWD and UART above the Pico's 3.3 V I/O
@@ -51,11 +52,11 @@ In a second terminal, build the demo and start GDB with **the ELF file**:
 
 ```sh
 make
-arm-none-eabi-gdb build/blink.elf
+arm-none-eabi-gdb build/minimal.elf
 ```
 
 GDB uses this ELF for symbols and for `load`. If GDB is already open without
-it, first run `file build/blink.elf` at the GDB prompt (from the repository
+it, first run `file build/minimal.elf` at the GDB prompt (from the repository
 directory), or give `file` an absolute path.
 
 **`load` writes at flash address zero and replaces the factory UART
@@ -77,12 +78,14 @@ GDB stops at `main`. Enter `continue` again to run the demo; the blue LED
 on P1[6] should blink. Press Ctrl-C in GDB to halt the target. Use
 `info registers` to inspect the CPU while halted.
 
-## Read the UART output
+## Use the UART console
 
-The demo sends `Happy looping Hello World :D` followed by CRLF on P4[1]
-at **9600 baud, 8N1**. It uses a SysTick-timed software UART and assumes the
-PSoC's 24 MHz reset clock. Connect P4[1] to the probe's GP5 (UART RX) as
-shown above; GP4 is not needed for this transmit-only demo.
+The demo uses **115200 baud, 8N1**. Wire both UART signals as shown above:
+P4[1] to GP5 for output, and GP4 to P4[0] for input. It echoes each received
+character. Type `hello` to print `Happy looping Hello World :D`, or type
+`blink` to stop or restart LED blinking. The LED starts blinking and turns
+off when blinking is disabled. Commands are lowercase and trigger as soon
+as their fifth character arrives; Enter is optional.
 
 Find the probe's USB serial device on Linux:
 
@@ -94,9 +97,9 @@ Use the path for the Debug Probe's UART interface in either command below.
 For example, if it appears as `/dev/ttyACM0`:
 
 ```sh
-picocom -b 9600 --databits 8 --parity n --stopbits 1 /dev/ttyACM0
+picocom -b 115200 --databits 8 --parity n --stopbits 1 /dev/ttyACM0
 # or
-minicom -b 9600 -8 -o -D /dev/ttyACM0
+minicom -b 115200 -8 -o -D /dev/ttyACM0
 ```
 
 Disable hardware flow control in minicom if it is enabled. Exit picocom with
