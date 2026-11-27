@@ -19,8 +19,11 @@ typedef enum {
 
 #include <stdint.h>
 
-/* PSoC 4100/4200 register TRM: port 1 data and configuration registers. */
+/* PSoC 4100/4200 GPIO and HSIOM registers. */
 #define PRT1_DR (*(volatile uint32_t *)0x40040100UL)
 #define PRT1_PC (*(volatile uint32_t *)0x40040108UL)
+#define PRT4_DR (*(volatile uint32_t *)0x40040400UL)
+#define PRT4_PC (*(volatile uint32_t *)0x40040408UL)
+#define HSIOM_PORT_SEL4 (*(volatile uint32_t *)0x40010010UL)
 
 #endif

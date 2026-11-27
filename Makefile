@@ -5,7 +5,7 @@ SIZE := $(TOOLCHAIN)size
 
 BUILD := build
 TARGET := $(BUILD)/blink
-OBJECTS := $(BUILD)/startup.o $(BUILD)/main.o
+OBJECTS := $(BUILD)/startup.o $(BUILD)/main.o $(BUILD)/uart.o
 
 CFLAGS := -mcpu=cortex-m0 -mthumb -std=c11 -Os -g3 -Wall -Wextra \
           -ffreestanding -fno-builtin -ffunction-sections -fdata-sections \

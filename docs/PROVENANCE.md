@@ -11,8 +11,8 @@
 ## Sources
 
 - **CMSIS-Core headers:** Copied from a local CMSIS checkout. `cmsis_version.h` identifies CMSIS-Core 5.4; no exact upstream release tag is recorded. [Arm CMSIS source](https://github.com/ARM-software/CMSIS_5/tree/develop/CMSIS/Core/Include).
-- **CPU and memory:** [CY8C4245AXI-483 specifications](https://www.infineon.com/part/CY8C4245AXI-483) and [PSoC 4100/4200 architecture TRM](https://www.infineon.com/assets/row/public/documents/cross-divisions/57/infineon-psoc-4100-4200-family-psoc-4-architecture-trm-additionaltechnicalinformation-en.pdf).
+- **CPU, memory, and reset clock:** [CY8C4245AXI-483 specifications](https://www.infineon.com/part/CY8C4245AXI-483) and [PSoC 4100/4200 architecture TRM](https://www.infineon.com/assets/row/public/documents/cross-divisions/57/infineon-psoc-4100-4200-family-psoc-4-architecture-trm-additionaltechnicalinformation-en.pdf).
 - **LED and board wiring:** [CY8CKIT-049-42xx schematic](https://www.infineon.com/assets/row/public/documents/30/60/infineon-cy8ckit-049-42xx-schematic-pcbdesigndata-en.pdf) and [kit guide](https://www.infineon.com/assets/row/public/documents/30/44/infineon-cy8ckit-049-4xxx-psoc-4-prototyping-kit-guide-usermanual-en.pdf).
-- **GPIO registers:** [PSoC 4100/4200 register TRM](https://www.infineon.com/assets/row/public/documents/30/57/infineon-psoc4100-4200-registers-trm-additionaltechnicalinformation-en.pdf).
+- **GPIO and HSIOM registers:** [PSoC 4100/4200 register TRM](https://www.infineon.com/assets/row/public/documents/30/57/infineon-psoc4100-4200-registers-trm-additionaltechnicalinformation-en.pdf).
 - **CMSIS layout and linker syntax:** [Arm device header and startup documentation](https://arm-software.github.io/CMSIS_5/5.9.0/Core/html/device_h_pg.html) and [GNU ld manual](https://sourceware.org/binutils/docs/ld.html).
-- **Probe firmware:** [Raspberry Pi Debug Probe](https://github.com/raspberrypi/debugprobe).
+- **Probe SWD and UART pins:** [Raspberry Pi Debug Probe](https://github.com/raspberrypi/debugprobe/blob/master/include/board_pico_config.h).

@@ -12,6 +12,7 @@ Read the [bootloader note](../README.md#flash-and-debug) before flashing.
 | Flash | 32 KiB at `0x00000000` |
 | SRAM | 4 KiB at `0x20000000` |
 | Blue LED | P1[6], active high |
+| UART TX | P4[1], 9600 baud, 8N1 |
 | Port 1 data register | `0x40040100` |
 | Port 1 configuration register | `0x40040108` |
 | P1[6] drive mode | Bits 20:18; `6` selects strong drive |
@@ -41,10 +42,12 @@ This startup has no C library runtime, C++ constructors, vendor clock setup,
 or application IRQ handlers. The flash-at-zero layout does not work with the
 factory UART bootloader.
 
-## 4. Blink and build
+## 4. Blink, UART, and build
 
-`src/main.c` configures P1[6] as a strong output and toggles it in a busy
-loop. The loop's timing varies with the clock and compiler output.
+`src/main.c` configures P1[6] as a strong output, toggles it, and writes a
+line over UART each loop. `src/uart.c` sends 8N1 frames from P4[1] using
+SysTick at 9600 baud and the 24 MHz reset clock. The LED delay varies with
+the clock and compiler output.
 
 `Makefile` builds a Cortex-M0 ELF and converts it to HEX and BIN:
 
